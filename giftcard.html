@@ -8,25 +8,19 @@
   *{ box-sizing:border-box; }
   [hidden]{ display:none !important; }
   html,body{ height:100%; }
-
   body{
-    margin:0;
-    background:#ffffff;
-    color:#111;
-    font-family:'Arial','Helvetica Neue',sans-serif;
-    display:grid;
-    place-items:center;
-    padding:24px;
-    overflow:hidden;
+    margin:0; background:#fff; color:#111;
+    font-family:Arial,Helvetica,sans-serif;
+    display:grid; place-items:center;
+    padding:24px; overflow:hidden;
     -webkit-tap-highlight-color:transparent;
   }
 
-  /* ================= EKRAN PIN-U ================= */
+  /* ==================== EKRAN 1: PIN ==================== */
   .pin-card{
-    width:min(88vw,360px);
-    background:#fff;
-    border-radius:18px;
-    padding:34px 28px 24px;
+    width:min(90vw,380px);
+    background:#fff; border-radius:18px;
+    padding:32px 26px 22px;
     text-align:center;
     box-shadow:0 24px 70px -28px rgba(0,0,0,.45), 0 0 0 1px rgba(0,0,0,.07);
     animation:rise .5s cubic-bezier(.2,.8,.2,1);
@@ -34,29 +28,19 @@
   @keyframes rise{ from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:none} }
 
   .pin-lock{
-    width:56px;height:56px;margin:0 auto 14px;
-    border-radius:50%;
-    display:grid;place-items:center;
-    font-size:26px;
+    width:56px;height:56px;margin:0 auto 14px;border-radius:50%;
+    display:grid;place-items:center;font-size:26px;
     background:#111;color:#fff;
   }
-  .pin-card h1{ font-size:20px;margin:0 0 6px;font-weight:800;letter-spacing:-.01em; }
-  .pin-card p{ margin:0 0 22px;font-size:13.5px;line-height:1.5;color:#666; }
+  .pin-card h1{ font-size:20px;margin:0 0 6px;font-weight:800; }
+  .pin-card p{ margin:0 0 20px;font-size:13.5px;line-height:1.5;color:#666; }
 
   #pinInput{
-    width:100%;
-    font:inherit;
-    font-family:'Courier New',monospace;
-    font-size:24px;font-weight:700;
-    letter-spacing:3px;
-    text-align:center;
-    padding:14px 10px;
-    border-radius:12px;
-    border:2px solid #e6e6e6;
-    background:#fafafa;
-    color:#111;
-    outline:none;
-    transition:border-color .2s, background .2s, box-shadow .2s;
+    width:100%; font:inherit; font-family:'Courier New',monospace;
+    font-size:24px;font-weight:700;letter-spacing:3px;text-align:center;
+    padding:14px 10px; border-radius:12px;
+    border:2px solid #e6e6e6; background:#fafafa; color:#111;
+    outline:none; transition:border-color .2s, background .2s, box-shadow .2s;
   }
   #pinInput::placeholder{ color:#c4c4c4;letter-spacing:2px; }
   #pinInput:focus{ border-color:#111;background:#fff;box-shadow:0 0 0 4px rgba(0,0,0,.06); }
@@ -68,11 +52,12 @@
     background:#111;color:#fff;cursor:pointer;
     transition:transform .15s, background .2s;
   }
-  #pinBtn:hover{ background:#000; }
-  #pinBtn:active{ transform:scale(.985); }
+  #pinBtn:hover:not(:disabled){ background:#000; }
+  #pinBtn:active:not(:disabled){ transform:scale(.985); }
+  #pinBtn:disabled{ opacity:.5;cursor:default; }
 
   .pin-error{
-    min-height:18px;margin-top:12px;
+    min-height:18px;margin-top:10px;
     font-size:12.5px;font-weight:700;color:#d92d20;
   }
   .pin-error.shake{ animation:shake .4s; }
@@ -84,18 +69,29 @@
     80%{transform:translateX(4px)}
   }
 
-  .pin-foot{
-    margin-top:18px;display:flex;justify-content:center;gap:14px;
-    font-size:11.5px;color:#999;
+  .demo-box{
+    margin-top:20px;padding:12px 14px;
+    background:#f7f7f7;border-radius:10px;
+    text-align:left;font-size:12px;color:#555;
+    line-height:1.7;
   }
-  .pin-foot button{
-    background:none;border:0;padding:0;font:inherit;color:#777;
+  .demo-box strong{ display:block;margin-bottom:4px;color:#111;font-size:11px;
+    letter-spacing:.1em;text-transform:uppercase; }
+  .demo-box code{
+    font-family:'Courier New',monospace;font-weight:700;
+    background:#fff;border:1px solid #e2e2e2;border-radius:5px;
+    padding:1px 6px;margin-right:4px;cursor:pointer;
+  }
+  .demo-box code:hover{ background:#111;color:#fff;border-color:#111; }
+
+  .reset-link{
+    margin-top:12px;background:none;border:0;padding:0;
+    font:inherit;font-size:11.5px;color:#999;
     text-decoration:underline;cursor:pointer;
   }
-  .pin-foot button:hover{ color:#111; }
-  .demo-pin{ font-family:'Courier New',monospace;font-weight:700;color:#555; }
+  .reset-link:hover{ color:#111; }
 
-  /* ================= KARTA ================= */
+  /* ==================== EKRAN 2: KARTA ==================== */
   .stage{ perspective:1400px; }
   .card{
     position:relative;
@@ -103,44 +99,31 @@
     aspect-ratio:320 / 500;
     transform-style:preserve-3d;
     transition:transform .85s cubic-bezier(.2,.75,.2,1);
-    cursor:pointer;
-    user-select:none;
-    -webkit-user-select:none;
+    cursor:pointer; user-select:none; -webkit-user-select:none;
   }
   .card.flipped{ transform:rotateY(180deg);cursor:default; }
 
   .face{
-    position:absolute;
-    inset:0;
-    border-radius:12px;
-    padding:20px;
-    display:flex;
-    flex-direction:column;
-    overflow:hidden;
-    backface-visibility:hidden;
-    -webkit-backface-visibility:hidden;
+    position:absolute;inset:0;border-radius:12px;padding:20px;
+    display:flex;flex-direction:column;overflow:hidden;
+    backface-visibility:hidden;-webkit-backface-visibility:hidden;
     box-shadow:0 20px 40px -10px rgba(0,0,0,.4), 0 0 0 1px rgba(0,0,0,.1) inset;
   }
 
-  /* ---- PRZÓD ---- */
+  /* --- PRZÓD --- */
   .front{
-    background:#0d0d0d;
-    color:#fff;
+    background:#0d0d0d;color:#fff;
     background-image:
       linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
       linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
     background-size:40px 40px;
-    align-items:center;
-    justify-content:space-between;
+    align-items:center;justify-content:space-between;
   }
   .front-top{
-    width:100%;
-    display:flex;justify-content:space-between;align-items:flex-start;
-    font-weight:600;font-size:14px;letter-spacing:.5px;
-    z-index:2;
+    width:100%;display:flex;justify-content:space-between;align-items:flex-start;
+    font-weight:600;font-size:14px;letter-spacing:.5px;z-index:2;
   }
   .price{ font-size:32px;font-weight:800;line-height:1; }
-
   .logo-area{ width:100%;text-align:center;margin-top:10px;z-index:2; }
   .logo-text{
     font-size:34px;font-weight:900;text-transform:uppercase;
@@ -148,10 +131,8 @@
     font-family:'Arial Black',Impact,sans-serif;
     text-shadow:0 2px 4px rgba(0,0,0,.5);
   }
-
   .center-graphic{
-    width:130px;height:130px;
-    background:#f0f0f0;
+    width:130px;height:130px;background:#f0f0f0;
     transform:rotate(-8deg);
     display:flex;align-items:center;justify-content:center;
     box-shadow:0 10px 25px rgba(0,0,0,.6);
@@ -159,79 +140,59 @@
   }
   .center-inner{
     width:60px;height:60px;background:#000;
-    display:flex;align-items:center;justify-content:center;
-    font-size:30px;
+    display:flex;align-items:center;justify-content:center;font-size:30px;
   }
-
   .bottom-text{
-    width:100%;text-align:center;
-    font-size:22px;font-weight:700;letter-spacing:.5px;
-    z-index:2;padding-bottom:10px;
+    width:100%;text-align:center;font-size:22px;font-weight:700;
+    letter-spacing:.5px;z-index:2;padding-bottom:10px;
   }
 
-  /* ---- TYŁ ---- */
+  /* --- TYŁ --- */
   .back{
     transform:rotateY(180deg);
     background:#1a1a1a;color:#fff;
-    justify-content:center;gap:15px;
-    padding-bottom:30px;
+    justify-content:center;gap:15px;padding-bottom:30px;
   }
-  .back-top{
-    width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;
-  }
-  .label{
-    font-size:11px;font-weight:700;letter-spacing:.2em;
-    text-transform:uppercase;color:rgba(255,255,255,.6);
-  }
+  .back-top{ width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px; }
+  .label{ font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6); }
   .icon-btn{
-    width:26px;height:26px;
-    display:grid;place-items:center;
-    border-radius:50%;
-    border:1px solid rgba(255,255,255,.2);
-    background:rgba(255,255,255,.1);
-    color:#fff;font-size:14px;cursor:pointer;
+    width:26px;height:26px;display:grid;place-items:center;
+    border-radius:50%;border:1px solid rgba(255,255,255,.2);
+    background:rgba(255,255,255,.1);color:#fff;font-size:14px;cursor:pointer;
     transition:background .2s, transform .2s;
   }
   .icon-btn:hover{ background:rgba(255,255,255,.2);transform:rotate(-90deg); }
 
   .scratch-wrap{
-    position:relative;width:100%;height:90px;
-    border-radius:8px;overflow:hidden;
-    background:#000;
-    border:1px solid rgba(255,255,255,.15);
+    position:relative;width:100%;height:90px;border-radius:8px;overflow:hidden;
+    background:#000;border:1px solid rgba(255,255,255,.15);
     display:grid;place-items:center;
   }
   .code{
-    font-family:'Courier New',monospace;
-    font-size:20px;font-weight:700;letter-spacing:2px;
-    color:#fff;user-select:none;-webkit-user-select:none;
+    font-family:'Courier New',monospace;font-size:20px;font-weight:700;
+    letter-spacing:2px;color:#fff;user-select:none;-webkit-user-select:none;
     transition:filter .4s ease, transform .4s ease;
   }
   .code.revealed{
     animation:pop .6s cubic-bezier(.2,1.6,.4,1);
-    color:#00ffcc;
-    text-shadow:0 0 10px rgba(0,255,204,.5);
+    color:#00ffcc;text-shadow:0 0 10px rgba(0,255,204,.5);
   }
   @keyframes pop{
     0%{transform:scale(.9)}
     60%{transform:scale(1.1)}
     100%{transform:scale(1)}
   }
-
   #scratch{
     position:absolute;inset:0;width:100%;height:100%;
-    touch-action:none;cursor:crosshair;
-    transition:opacity .5s ease;
+    touch-action:none;cursor:crosshair;transition:opacity .5s ease;
   }
   #scratch.gone{ opacity:0;pointer-events:none; }
 
   .back-actions{ display:flex;gap:10px;width:100%;margin-top:10px; }
   .btn{
     flex:1;font:inherit;font-size:13px;font-weight:700;
-    padding:12px;border-radius:8px;cursor:pointer;
-    color:#fff;
-    background:rgba(255,255,255,.1);
-    border:1px solid rgba(255,255,255,.2);
+    padding:12px;border-radius:8px;cursor:pointer;color:#fff;
+    background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);
     transition:background .2s, transform .15s, opacity .2s;
   }
   .btn:hover:not(:disabled){ background:rgba(255,255,255,.2);transform:translateY(-1px); }
@@ -252,109 +213,102 @@
 </head>
 <body>
 
-<div class="app">
+<!-- ==================== EKRAN 1 ==================== -->
+<section id="pinScreen">
+  <div class="pin-card">
+    <div class="pin-lock">🔒</div>
+    <h1>Aktywuj gift card</h1>
+    <p>Wpisz PIN z karty, którą masz w ręku.</p>
 
-  <!-- ============ EKRAN 1: PIN ============ -->
-  <section id="pinScreen">
-    <div class="pin-card">
-      <div class="pin-lock">🔒</div>
-      <h1>Aktywuj gift card</h1>
-      <p>Wpisz PIN z karty, którą masz w ręku.</p>
+    <form id="pinForm" autocomplete="off" novalidate>
+      <input id="pinInput" inputmode="numeric" maxlength="9"
+             placeholder="XXXX-XXXX" aria-label="PIN karty" autofocus>
+      <button type="submit" id="pinBtn">Sprawdź PIN</button>
+    </form>
 
-      <form id="pinForm" autocomplete="off">
-        <input id="pinInput" inputmode="numeric" maxlength="9"
-               placeholder="XXXX-XXXX" aria-label="PIN karty" autofocus>
-        <button type="submit" id="pinBtn">Sprawdź PIN</button>
-      </form>
+    <div class="pin-error" id="pinError" role="alert"></div>
 
-      <div class="pin-error" id="pinError" role="alert"></div>
-
-      <div class="pin-foot">
-        <span>Demo: <span class="demo-pin">1234-5678</span></span>
-        <button type="button" id="resetDemo">zresetuj demo</button>
-      </div>
+    <div class="demo-box">
+      <strong>PIN-y demo (kliknij, żeby wstawić):</strong>
+      <div id="demoList"></div>
     </div>
-  </section>
 
-  <!-- ============ EKRAN 2: KARTA ============ -->
-  <section id="cardScreen" hidden>
-    <div class="stage">
-      <div class="card" id="card">
+    <button type="button" class="reset-link" id="resetDemo">zresetuj listę użytych PIN-ów</button>
+  </div>
+</section>
 
-        <!-- PRZÓD -->
-        <div class="face front">
-          <div class="front-top">
-            <span>Digital Gift Card</span>
-            <span class="price" id="price">$10</span>
-          </div>
+<!-- ==================== EKRAN 2 ==================== -->
+<section id="cardScreen" hidden>
+  <div class="stage">
+    <div class="card" id="card">
 
-          <div class="logo-area">
-            <div class="logo-text">CHINCHILLA<br>CLICKER</div>
-          </div>
-
-          <div class="center-graphic">
-            <div class="center-inner">🐹</div>
-          </div>
-
-          <div class="bottom-text" id="coinsText">1000 Chinchilla Coins</div>
-
-          <div class="hint">Kliknij, aby odwrócić</div>
+      <!-- PRZÓD -->
+      <div class="face front">
+        <div class="front-top">
+          <span>Digital Gift Card</span>
+          <span class="price" id="price">$10</span>
         </div>
-
-        <!-- TYŁ -->
-        <div class="face back">
-          <div class="back-top">
-            <span class="label">Twój kod</span>
-            <button class="icon-btn" id="flipBack" title="Odwróć kartę">↺</button>
-          </div>
-
-          <div class="scratch-wrap">
-            <div class="code" id="code">CHIN-XXXX-XXXX</div>
-            <canvas id="scratch"></canvas>
-          </div>
-
-          <div class="back-actions">
-            <button class="btn primary" id="copy" disabled>Kopiuj kod</button>
-            <button class="btn" id="changePin">Zmień PIN</button>
-          </div>
-
-          <div class="hint">Przytrzymaj i zdrapnij szary obszar</div>
+        <div class="logo-area">
+          <div class="logo-text">CHINCHILLA<br>CLICKER</div>
         </div>
-
+        <div class="center-graphic">
+          <div class="center-inner">🐹</div>
+        </div>
+        <div class="bottom-text" id="coinsText">1000 Chinchilla Coins</div>
+        <div class="hint">Kliknij, aby odwrócić</div>
       </div>
-    </div>
-  </section>
 
-</div>
+      <!-- TYŁ -->
+      <div class="face back">
+        <div class="back-top">
+          <span class="label">Twój kod</span>
+          <button class="icon-btn" id="flipBack" title="Odwróć kartę">↺</button>
+        </div>
+        <div class="scratch-wrap">
+          <div class="code" id="code">CHIN-XXXX-XXXX</div>
+          <canvas id="scratch"></canvas>
+        </div>
+        <div class="back-actions">
+          <button class="btn primary" id="copy" disabled>Kopiuj kod</button>
+          <button class="btn" id="changePin">Zmień PIN</button>
+        </div>
+        <div class="hint">Przytrzymaj i zdrapnij szary obszar</div>
+      </div>
+
+    </div>
+  </div>
+</section>
 
 <script>
 (function () {
   'use strict';
 
-  /* ============================================================
-     "Baza danych" — 1:1 z tabelą giftcard_pins (patrz SQL niżej)
-     ============================================================ */
+  /* ================================================================
+     "BAZA DANYCH" — te same PIN-y co w SQL (patrz niżej).
+     Chcesz dodać kartę? Dopisz wiersz tutaj.
+     ================================================================ */
   const GIFTCARDS = [
-    { pin:'1234-5678', code:'CHIN-A1B2-C3D4', usd:10,  coins:1000  },
-    { pin:'8765-4321', code:'CHIN-Z9Y8-X7W6', usd:25,  coins:2500  },
-    { pin:'1122-3344', code:'CHIN-Q1W2-E3R4', usd:50,  coins:5000  },
-    { pin:'9988-7766', code:'CHIN-M4N5-B6V7', usd:100, coins:10000 }
+    { pin: '1234-5678', code: 'CHIN-A1B2-C3D4', usd: 10,  coins: 1000  },
+    { pin: '8765-4321', code: 'CHIN-Z9Y8-X7W6', usd: 25,  coins: 2500  },
+    { pin: '1122-3344', code: 'CHIN-Q1W2-E3R4', usd: 50,  coins: 5000  },
+    { pin: '9988-7766', code: 'CHIN-M4N5-B6V7', usd: 100, coins: 10000 },
   ];
 
   const USED_KEY = 'chin_giftcard_used_v1';
 
-  /* ================= elementy ================= */
+  /* ==================== elementy ==================== */
   const pinScreen  = document.getElementById('pinScreen');
   const cardScreen = document.getElementById('cardScreen');
-
   const form       = document.getElementById('pinForm');
   const input      = document.getElementById('pinInput');
+  const pinBtn     = document.getElementById('pinBtn');
   const errorEl    = document.getElementById('pinError');
+  const demoList   = document.getElementById('demoList');
   const resetLink  = document.getElementById('resetDemo');
 
   const card       = document.getElementById('card');
   const canvas     = document.getElementById('scratch');
-  const ctx        = canvas.getContext('2d', { willReadFrequently:true });
+  const ctx        = canvas.getContext('2d', { willReadFrequently: true });
   const codeEl     = document.getElementById('code');
   const copyBtn    = document.getElementById('copy');
   const changeBtn  = document.getElementById('changePin');
@@ -371,7 +325,7 @@
   let last       = null;
   let scheduled  = false;
 
-  /* ================= localStorage: użyte PIN-y ================= */
+  /* ==================== użyte PIN-y (localStorage) ==================== */
   function usedPins() {
     try { return new Set(JSON.parse(localStorage.getItem(USED_KEY) || '[]')); }
     catch (_) { return new Set(); }
@@ -384,10 +338,35 @@
     } catch (_) {}
   }
 
-  /* ================= PIN: formatowanie ================= */
+  /* ==================== lista PIN-ów demo ==================== */
+  function renderDemoList() {
+    demoList.innerHTML = '';
+    GIFTCARDS.forEach(g => {
+      const code = document.createElement('code');
+      code.textContent = g.pin;
+      code.title = 'Kliknij, aby wpisać';
+      code.addEventListener('click', () => {
+        input.value = g.pin;
+        input.focus();
+        errorEl.textContent = '';
+        errorEl.classList.remove('shake');
+      });
+      demoList.appendChild(code);
+      demoList.appendChild(document.createTextNode(` ($${g.usd}, ${g.coins} coins)`));
+      demoList.appendChild(document.createElement('br'));
+    });
+  }
+
+  /* ==================== normalizacja PIN-u ==================== */
+  function normalizePin(raw) {
+    const digits = String(raw).replace(/\D/g, '').slice(0, 8);
+    return digits.length === 8 ? digits.slice(0, 4) + '-' + digits.slice(4) : null;
+  }
+
+  /* formatowanie na żywo w polu */
   input.addEventListener('input', () => {
-    const d = input.value.replace(/\D/g, '').slice(0, 8);
-    input.value = d.length > 4 ? d.slice(0, 4) + '-' + d.slice(4) : d;
+    const digits = input.value.replace(/\D/g, '').slice(0, 8);
+    input.value = digits.length > 4 ? digits.slice(0, 4) + '-' + digits.slice(4) : digits;
     errorEl.textContent = '';
     errorEl.classList.remove('shake');
   });
@@ -395,27 +374,32 @@
   function fail(msg) {
     errorEl.textContent = msg;
     errorEl.classList.remove('shake');
-    void errorEl.offsetWidth;   /* restart animacji */
+    void errorEl.offsetWidth;
     errorEl.classList.add('shake');
+    console.log('[PIN]', msg, '| wpisano:', JSON.stringify(input.value));
   }
 
-  /* ================= PIN: submit ================= */
+  /* ==================== submit PIN-u ==================== */
   form.addEventListener('submit', (e) => {
     e.preventDefault();
 
-    const digits = input.value.replace(/\D/g, '');
-    if (digits.length !== 8) return fail('Wpisz pełny 8-cyfrowy PIN.');
+    const pin = normalizePin(input.value);
+    if (!pin) return fail('Wpisz pełny 8-cyfrowy PIN (XXXX-XXXX).');
 
-    const formatted = digits.slice(0, 4) + '-' + digits.slice(4);
-    const rec = GIFTCARDS.find(g => g.pin === formatted);
+    console.log('[PIN] szukam:', pin);
 
-    if (!rec)                         return fail('Nieprawidłowy PIN. Spróbuj ponownie.');
-    if (usedPins().has(formatted))    return fail('Ten PIN został już wykorzystany.');
+    const rec = GIFTCARDS.find(g => g.pin === pin);
+    if (!rec) {
+      console.log('[PIN] nie znaleziono. Dostępne:', GIFTCARDS.map(g => g.pin));
+      return fail('Nieprawidłowy PIN.');
+    }
+    if (usedPins().has(pin)) return fail('Ten PIN został już wykorzystany.');
 
+    console.log('[PIN] OK →', rec);
     openCard(rec);
   });
 
-  /* ================= pokazanie karty ================= */
+  /* ==================== pokazanie karty ==================== */
   function openCard(rec) {
     currentPin = rec.pin;
 
@@ -434,11 +418,10 @@
     pinScreen.hidden  = true;
     cardScreen.hidden = false;
 
-    /* canvas potrzebuje layoutu, zanim zmierzymy rozmiar */
     requestAnimationFrame(() => requestAnimationFrame(buildScratchLayer));
   }
 
-  /* ================= powrót do PIN-u ================= */
+  /* ==================== powrót do PIN-u ==================== */
   changeBtn.addEventListener('click', (e) => {
     e.stopPropagation();
     cardScreen.hidden = true;
@@ -451,15 +434,16 @@
     currentPin = null;
   });
 
-  /* ================= reset demo ================= */
+  /* ==================== reset demo ==================== */
   resetLink.addEventListener('click', () => {
     try { localStorage.removeItem(USED_KEY); } catch (_) {}
     errorEl.textContent = '';
     input.value = '';
     input.focus();
+    console.log('[demo] lista użytych PIN-ów wyczyszczona');
   });
 
-  /* ================= szara warstwa do zdrapania ================= */
+  /* ==================== warstwa zdrapki ==================== */
   function buildScratchLayer() {
     const r = canvas.getBoundingClientRect();
     if (r.width < 20 || r.height < 10) return false;
@@ -498,25 +482,22 @@
     return true;
   }
 
-  /* ================= zdrapywanie ================= */
+  /* ==================== zdrapywanie ==================== */
   function localPoint(e) {
     const r = canvas.getBoundingClientRect();
     return { x: e.clientX - r.left, y: e.clientY - r.top };
   }
-
   function punch(x, y) {
     ctx.globalCompositeOperation = 'destination-out';
     ctx.beginPath();
     ctx.arc(x, y, BRUSH, 0, Math.PI * 2);
     ctx.fill();
   }
-
   function scheduleCheck() {
     if (scheduled) return;
     scheduled = true;
     requestAnimationFrame(() => { scheduled = false; checkProgress(); });
   }
-
   function checkProgress() {
     if (revealed) return;
     const d = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
@@ -527,7 +508,6 @@
     }
     if (total && clear / total > REVEAL_AT) revealCode();
   }
-
   function revealCode() {
     if (revealed) return;
     revealed = true;
@@ -535,7 +515,7 @@
     canvas.classList.add('gone');
     codeEl.classList.add('revealed');
     copyBtn.disabled = false;
-    if (currentPin) markUsed(currentPin);   /* PIN zużyty po odkryciu kodu */
+    if (currentPin) markUsed(currentPin);
   }
 
   canvas.addEventListener('pointerdown', (e) => {
@@ -546,13 +526,11 @@
     last = localPoint(e);
     punch(last.x, last.y);
   });
-
   canvas.addEventListener('pointermove', (e) => {
     if (!drawing || revealed) return;
     e.preventDefault();
     const p = localPoint(e);
-    const dx = p.x - last.x;
-    const dy = p.y - last.y;
+    const dx = p.x - last.x, dy = p.y - last.y;
     const dist = Math.hypot(dx, dy);
     const steps = Math.max(1, Math.ceil(dist / 6));
     for (let i = 1; i <= steps; i++) {
@@ -561,7 +539,6 @@
     last = p;
     scheduleCheck();
   });
-
   function endStroke() {
     if (!drawing) return;
     drawing = false;
@@ -571,25 +548,23 @@
   canvas.addEventListener('pointercancel', endStroke);
   window.addEventListener('pointerup', endStroke);
 
-  /* ================= obrót karty ================= */
+  /* ==================== obrót ==================== */
   card.addEventListener('click', (e) => {
     if (e.target.closest('button')) return;
     if (card.classList.contains('flipped')) return;
     card.classList.add('flipped');
   });
-
   flipBack.addEventListener('click', (e) => {
     e.stopPropagation();
     card.classList.remove('flipped');
   });
 
-  /* ================= kopiowanie kodu ================= */
+  /* ==================== kopiowanie ==================== */
   copyBtn.addEventListener('click', async (e) => {
     e.stopPropagation();
     const text = codeEl.textContent.trim();
-    try {
-      await navigator.clipboard.writeText(text);
-    } catch (_) {
+    try { await navigator.clipboard.writeText(text); }
+    catch (_) {
       const ta = document.createElement('textarea');
       ta.value = text;
       document.body.appendChild(ta);
@@ -603,7 +578,7 @@
     }, 1500);
   });
 
-  /* ================= resize ================= */
+  /* ==================== resize ==================== */
   let rt;
   window.addEventListener('resize', () => {
     clearTimeout(rt);
@@ -612,6 +587,10 @@
     }, 200);
   });
 
+  /* ==================== start ==================== */
+  renderDemoList();
+  console.log('[start] dostępne PIN-y:', GIFTCARDS.map(g => g.pin));
+  console.log('[start] użyte wcześniej:', [...usedPins()]);
   input.focus();
 })();
 </script>
