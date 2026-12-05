@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chinchilla Clicker — Aktywacja Gift Card</title>
+<style>
+  *{ box-sizing:border-box; }
+  [hidden]{ display:none !important; }
+  html,body{ height:100%; }
+
+  body{
+    margin:0;
+    background:#ffffff;
+    color:#111;
+    font-family:'Arial','Helvetica Neue',sans-serif;
+    display:grid;
+    place-items:center;
+    padding:24px;
+    overflow:hidden;
+    -webkit-tap-highlight-color:transparent;
+  }
+
+  /* ================= EKRAN PIN-U ================= */
+  .pin-card{
+    width:min(88vw,360px);
+    background:#fff;
+    border-radius:18px;
+    padding:34px 28px 24px;
+    text-align:center;
+    box-shadow:0 24px 70px -28px rgba(0,0,0,.45), 0 0 0 1px rgba(0,0,0,.07);
+    animation:rise .5s cubic-bezier(.2,.8,.2,1);
+  }
+  @keyframes rise{ from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:none} }
+
+  .pin-lock{
+    width:56px;height:56px;margin:0 auto 14px;
+    border-radius:50%;
+    display:grid;place-items:center;
+    font-size:26px;
+    background:#111;color:#fff;
+  }
+  .pin-card h1{ font-size:20px;margin:0 0 6px;font-weight:800;letter-spacing:-.01em; }
+  .pin-card p{ margin:0 0 22px;font-size:13.5px;line-height:1.5;color:#666; }
+
+  #pinInput{
+    width:100%;
+    font:inherit;
+    font-family:'Courier New',monospace;
+    font-size:24px;font-weight:700;
+    letter-spacing:3px;
+    text-align:center;
+    padding:14px 10px;
+    border-radius:12px;
+    border:2px solid #e6e6e6;
+    background:#fafafa;
+    color:#111;
+    outline:none;
+    transition:border-color .2s, background .2s, box-shadow .2s;
+  }
+  #pinInput::placeholder{ color:#c4c4c4;letter-spacing:2px; }
+  #pinInput:focus{ border-color:#111;background:#fff;box-shadow:0 0 0 4px rgba(0,0,0,.06); }
+
+  #pinBtn{
+    width:100%;margin-top:12px;
+    font:inherit;font-size:15px;font-weight:800;
+    padding:14px;border-radius:12px;border:0;
+    background:#111;color:#fff;cursor:pointer;
+    transition:transform .15s, background .2s;
+  }
+  #pinBtn:hover{ background:#000; }
+  #pinBtn:active{ transform:scale(.985); }
+
+  .pin-error{
+    min-height:18px;margin-top:12px;
+    font-size:12.5px;font-weight:700;color:#d92d20;
+  }
+  .pin-error.shake{ animation:shake .4s; }
+  @keyframes shake{
+    0%,100%{transform:translateX(0)}
+    20%{transform:translateX(-6px)}
+    40%{transform:translateX(6px)}
+    60%{transform:translateX(-4px)}
+    80%{transform:translateX(4px)}
+  }
+
+  .pin-foot{
+    margin-top:18px;display:flex;justify-content:center;gap:14px;
+    font-size:11.5px;color:#999;
+  }
+  .pin-foot button{
+    background:none;border:0;padding:0;font:inherit;color:#777;
+    text-decoration:underline;cursor:pointer;
+  }
+  .pin-foot button:hover{ color:#111; }
+  .demo-pin{ font-family:'Courier New',monospace;font-weight:700;color:#555; }
+
+  /* ================= KARTA ================= */
+  .stage{ perspective:1400px; }
+  .card{
+    position:relative;
+    width:min(86vw,320px);
+    aspect-ratio:320 / 500;
+    transform-style:preserve-3d;
+    transition:transform .85s cubic-bezier(.2,.75,.2,1);
+    cursor:pointer;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+  .card.flipped{ transform:rotateY(180deg);cursor:default; }
+
+  .face{
+    position:absolute;
+    inset:0;
+    border-radius:12px;
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    backface-visibility:hidden;
+    -webkit-backface-visibility:hidden;
+    box-shadow:0 20px 40px -10px rgba(0,0,0,.4), 0 0 0 1px rgba(0,0,0,.1) inset;
+  }
+
+  /* ---- PRZÓD ---- */
+  .front{
+    background:#0d0d0d;
+    color:#fff;
+    background-image:
+      linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+    background-size:40px 40px;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .front-top{
+    width:100%;
+    display:flex;justify-content:space-between;align-items:flex-start;
+    font-weight:600;font-size:14px;letter-spacing:.5px;
+    z-index:2;
+  }
+  .price{ font-size:32px;font-weight:800;line-height:1; }
+
+  .logo-area{ width:100%;text-align:center;margin-top:10px;z-index:2; }
+  .logo-text{
+    font-size:34px;font-weight:900;text-transform:uppercase;
+    letter-spacing:-1px;line-height:1;
+    font-family:'Arial Black',Impact,sans-serif;
+    text-shadow:0 2px 4px rgba(0,0,0,.5);
+  }
+
+  .center-graphic{
+    width:130px;height:130px;
+    background:#f0f0f0;
+    transform:rotate(-8deg);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 25px rgba(0,0,0,.6);
+    z-index:2;margin:10px 0;
+  }
+  .center-inner{
+    width:60px;height:60px;background:#000;
+    display:flex;align-items:center;justify-content:center;
+    font-size:30px;
+  }
+
+  .bottom-text{
+    width:100%;text-align:center;
+    font-size:22px;font-weight:700;letter-spacing:.5px;
+    z-index:2;padding-bottom:10px;
+  }
+
+  /* ---- TYŁ ---- */
+  .back{
+    transform:rotateY(180deg);
+    background:#1a1a1a;color:#fff;
+    justify-content:center;gap:15px;
+    padding-bottom:30px;
+  }
+  .back-top{
+    width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  }
+  .label{
+    font-size:11px;font-weight:700;letter-spacing:.2em;
+    text-transform:uppercase;color:rgba(255,255,255,.6);
+  }
+  .icon-btn{
+    width:26px;height:26px;
+    display:grid;place-items:center;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.2);
+    background:rgba(255,255,255,.1);
+    color:#fff;font-size:14px;cursor:pointer;
+    transition:background .2s, transform .2s;
+  }
+  .icon-btn:hover{ background:rgba(255,255,255,.2);transform:rotate(-90deg); }
+
+  .scratch-wrap{
+    position:relative;width:100%;height:90px;
+    border-radius:8px;overflow:hidden;
+    background:#000;
+    border:1px solid rgba(255,255,255,.15);
+    display:grid;place-items:center;
+  }
+  .code{
+    font-family:'Courier New',monospace;
+    font-size:20px;font-weight:700;letter-spacing:2px;
+    color:#fff;user-select:none;-webkit-user-select:none;
+    transition:filter .4s ease, transform .4s ease;
+  }
+  .code.revealed{
+    animation:pop .6s cubic-bezier(.2,1.6,.4,1);
+    color:#00ffcc;
+    text-shadow:0 0 10px rgba(0,255,204,.5);
+  }
+  @keyframes pop{
+    0%{transform:scale(.9)}
+    60%{transform:scale(1.1)}
+    100%{transform:scale(1)}
+  }
+
+  #scratch{
+    position:absolute;inset:0;width:100%;height:100%;
+    touch-action:none;cursor:crosshair;
+    transition:opacity .5s ease;
+  }
+  #scratch.gone{ opacity:0;pointer-events:none; }
+
+  .back-actions{ display:flex;gap:10px;width:100%;margin-top:10px; }
+  .btn{
+    flex:1;font:inherit;font-size:13px;font-weight:700;
+    padding:12px;border-radius:8px;cursor:pointer;
+    color:#fff;
+    background:rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.2);
+    transition:background .2s, transform .15s, opacity .2s;
+  }
+  .btn:hover:not(:disabled){ background:rgba(255,255,255,.2);transform:translateY(-1px); }
+  .btn:active:not(:disabled){ transform:translateY(0) scale(.98); }
+  .btn:disabled{ opacity:.3;cursor:default; }
+  .btn.primary{ background:#fff;color:#000;border-color:#fff; }
+  .btn.primary:disabled{
+    background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.2);
+  }
+
+  .hint{
+    position:absolute;left:0;right:0;bottom:15px;
+    text-align:center;font-size:11px;font-weight:600;
+    letter-spacing:.1em;text-transform:uppercase;
+    color:rgba(255,255,255,.4);pointer-events:none;
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- ============ EKRAN 1: PIN ============ -->
+  <section id="pinScreen">
+    <div class="pin-card">
+      <div class="pin-lock">🔒</div>
+      <h1>Aktywuj gift card</h1>
+      <p>Wpisz PIN z karty, którą masz w ręku.</p>
+
+      <form id="pinForm" autocomplete="off">
+        <input id="pinInput" inputmode="numeric" maxlength="9"
+               placeholder="XXXX-XXXX" aria-label="PIN karty" autofocus>
+        <button type="submit" id="pinBtn">Sprawdź PIN</button>
+      </form>
+
+      <div class="pin-error" id="pinError" role="alert"></div>
+
+      <div class="pin-foot">
+        <span>Demo: <span class="demo-pin">1234-5678</span></span>
+        <button type="button" id="resetDemo">zresetuj demo</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EKRAN 2: KARTA ============ -->
+  <section id="cardScreen" hidden>
+    <div class="stage">
+      <div class="card" id="card">
+
+        <!-- PRZÓD -->
+        <div class="face front">
+          <div class="front-top">
+            <span>Digital Gift Card</span>
+            <span class="price" id="price">$10</span>
+          </div>
+
+          <div class="logo-area">
+            <div class="logo-text">CHINCHILLA<br>CLICKER</div>
+          </div>
+
+          <div class="center-graphic">
+            <div class="center-inner">🐹</div>
+          </div>
+
+          <div class="bottom-text" id="coinsText">1000 Chinchilla Coins</div>
+
+          <div class="hint">Kliknij, aby odwrócić</div>
+        </div>
+
+        <!-- TYŁ -->
+        <div class="face back">
+          <div class="back-top">
+            <span class="label">Twój kod</span>
+            <button class="icon-btn" id="flipBack" title="Odwróć kartę">↺</button>
+          </div>
+
+          <div class="scratch-wrap">
+            <div class="code" id="code">CHIN-XXXX-XXXX</div>
+            <canvas id="scratch"></canvas>
+          </div>
+
+          <div class="back-actions">
+            <button class="btn primary" id="copy" disabled>Kopiuj kod</button>
+            <button class="btn" id="changePin">Zmień PIN</button>
+          </div>
+
+          <div class="hint">Przytrzymaj i zdrapnij szary obszar</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     "Baza danych" — 1:1 z tabelą giftcard_pins (patrz SQL niżej)
+     ============================================================ */
+  const GIFTCARDS = [
+    { pin:'1234-5678', code:'CHIN-A1B2-C3D4', usd:10,  coins:1000  },
+    { pin:'8765-4321', code:'CHIN-Z9Y8-X7W6', usd:25,  coins:2500  },
+    { pin:'1122-3344', code:'CHIN-Q1W2-E3R4', usd:50,  coins:5000  },
+    { pin:'9988-7766', code:'CHIN-M4N5-B6V7', usd:100, coins:10000 }
+  ];
+
+  const USED_KEY = 'chin_giftcard_used_v1';
+
+  /* ================= elementy ================= */
+  const pinScreen  = document.getElementById('pinScreen');
+  const cardScreen = document.getElementById('cardScreen');
+
+  const form       = document.getElementById('pinForm');
+  const input      = document.getElementById('pinInput');
+  const errorEl    = document.getElementById('pinError');
+  const resetLink  = document.getElementById('resetDemo');
+
+  const card       = document.getElementById('card');
+  const canvas     = document.getElementById('scratch');
+  const ctx        = canvas.getContext('2d', { willReadFrequently:true });
+  const codeEl     = document.getElementById('code');
+  const copyBtn    = document.getElementById('copy');
+  const changeBtn  = document.getElementById('changePin');
+  const flipBack   = document.getElementById('flipBack');
+  const priceEl    = document.getElementById('price');
+  const coinsEl    = document.getElementById('coinsText');
+
+  const BRUSH     = 20;
+  const REVEAL_AT = 0.5;
+
+  let currentPin = null;
+  let revealed   = false;
+  let drawing    = false;
+  let last       = null;
+  let scheduled  = false;
+
+  /* ================= localStorage: użyte PIN-y ================= */
+  function usedPins() {
+    try { return new Set(JSON.parse(localStorage.getItem(USED_KEY) || '[]')); }
+    catch (_) { return new Set(); }
+  }
+  function markUsed(pin) {
+    try {
+      const s = usedPins();
+      s.add(pin);
+      localStorage.setItem(USED_KEY, JSON.stringify([...s]));
+    } catch (_) {}
+  }
+
+  /* ================= PIN: formatowanie ================= */
+  input.addEventListener('input', () => {
+    const d = input.value.replace(/\D/g, '').slice(0, 8);
+    input.value = d.length > 4 ? d.slice(0, 4) + '-' + d.slice(4) : d;
+    errorEl.textContent = '';
+    errorEl.classList.remove('shake');
+  });
+
+  function fail(msg) {
+    errorEl.textContent = msg;
+    errorEl.classList.remove('shake');
+    void errorEl.offsetWidth;   /* restart animacji */
+    errorEl.classList.add('shake');
+  }
+
+  /* ================= PIN: submit ================= */
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+
+    const digits = input.value.replace(/\D/g, '');
+    if (digits.length !== 8) return fail('Wpisz pełny 8-cyfrowy PIN.');
+
+    const formatted = digits.slice(0, 4) + '-' + digits.slice(4);
+    const rec = GIFTCARDS.find(g => g.pin === formatted);
+
+    if (!rec)                         return fail('Nieprawidłowy PIN. Spróbuj ponownie.');
+    if (usedPins().has(formatted))    return fail('Ten PIN został już wykorzystany.');
+
+    openCard(rec);
+  });
+
+  /* ================= pokazanie karty ================= */
+  function openCard(rec) {
+    currentPin = rec.pin;
+
+    priceEl.textContent = '$' + rec.usd;
+    coinsEl.textContent = rec.coins.toLocaleString('pl-PL') + ' Chinchilla Coins';
+    codeEl.textContent  = rec.code;
+    codeEl.classList.remove('revealed');
+
+    copyBtn.disabled = true;
+    copyBtn.textContent = 'Kopiuj kod';
+    card.classList.remove('flipped');
+
+    revealed = false;
+    drawing  = false;
+
+    pinScreen.hidden  = true;
+    cardScreen.hidden = false;
+
+    /* canvas potrzebuje layoutu, zanim zmierzymy rozmiar */
+    requestAnimationFrame(() => requestAnimationFrame(buildScratchLayer));
+  }
+
+  /* ================= powrót do PIN-u ================= */
+  changeBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    cardScreen.hidden = true;
+    pinScreen.hidden  = false;
+    card.classList.remove('flipped');
+    input.value = '';
+    input.focus();
+    errorEl.textContent = '';
+    revealed = false;
+    currentPin = null;
+  });
+
+  /* ================= reset demo ================= */
+  resetLink.addEventListener('click', () => {
+    try { localStorage.removeItem(USED_KEY); } catch (_) {}
+    errorEl.textContent = '';
+    input.value = '';
+    input.focus();
+  });
+
+  /* ================= szara warstwa do zdrapania ================= */
+  function buildScratchLayer() {
+    const r = canvas.getBoundingClientRect();
+    if (r.width < 20 || r.height < 10) return false;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width  = Math.round(r.width  * dpr);
+    canvas.height = Math.round(r.height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.clearRect(0, 0, r.width, r.height);
+
+    const g = ctx.createLinearGradient(0, 0, r.width, r.height);
+    g.addColorStop(0.0, '#c0c0c0');
+    g.addColorStop(0.5, '#909090');
+    g.addColorStop(1.0, '#b0b0b0');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, r.width, r.height);
+
+    ctx.fillStyle = 'rgba(255,255,255,.1)';
+    for (let i = 0; i < 200; i++) {
+      ctx.fillRect(Math.random() * r.width, Math.random() * r.height, 2, 2);
+    }
+
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'rgba(255,255,255,.9)';
+    ctx.font = '800 14px Arial, sans-serif';
+    ctx.fillText('ZDRAP MNIE', r.width / 2, r.height / 2 - 8);
+    ctx.fillStyle = 'rgba(255,255,255,.6)';
+    ctx.font = '600 10px Arial, sans-serif';
+    ctx.fillText('PRZYTRZYMAJ I PRZECIĄGNIJ', r.width / 2, r.height / 2 + 12);
+
+    revealed = false;
+    drawing  = false;
+    canvas.classList.remove('gone');
+    return true;
+  }
+
+  /* ================= zdrapywanie ================= */
+  function localPoint(e) {
+    const r = canvas.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+
+  function punch(x, y) {
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.beginPath();
+    ctx.arc(x, y, BRUSH, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  function scheduleCheck() {
+    if (scheduled) return;
+    scheduled = true;
+    requestAnimationFrame(() => { scheduled = false; checkProgress(); });
+  }
+
+  function checkProgress() {
+    if (revealed) return;
+    const d = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+    let clear = 0, total = 0;
+    for (let i = 3; i < d.length; i += 16) {
+      total++;
+      if (d[i] < 40) clear++;
+    }
+    if (total && clear / total > REVEAL_AT) revealCode();
+  }
+
+  function revealCode() {
+    if (revealed) return;
+    revealed = true;
+    drawing  = false;
+    canvas.classList.add('gone');
+    codeEl.classList.add('revealed');
+    copyBtn.disabled = false;
+    if (currentPin) markUsed(currentPin);   /* PIN zużyty po odkryciu kodu */
+  }
+
+  canvas.addEventListener('pointerdown', (e) => {
+    if (revealed) return;
+    e.preventDefault();
+    drawing = true;
+    try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+    last = localPoint(e);
+    punch(last.x, last.y);
+  });
+
+  canvas.addEventListener('pointermove', (e) => {
+    if (!drawing || revealed) return;
+    e.preventDefault();
+    const p = localPoint(e);
+    const dx = p.x - last.x;
+    const dy = p.y - last.y;
+    const dist = Math.hypot(dx, dy);
+    const steps = Math.max(1, Math.ceil(dist / 6));
+    for (let i = 1; i <= steps; i++) {
+      punch(last.x + dx * i / steps, last.y + dy * i / steps);
+    }
+    last = p;
+    scheduleCheck();
+  });
+
+  function endStroke() {
+    if (!drawing) return;
+    drawing = false;
+    checkProgress();
+  }
+  canvas.addEventListener('pointerup', endStroke);
+  canvas.addEventListener('pointercancel', endStroke);
+  window.addEventListener('pointerup', endStroke);
+
+  /* ================= obrót karty ================= */
+  card.addEventListener('click', (e) => {
+    if (e.target.closest('button')) return;
+    if (card.classList.contains('flipped')) return;
+    card.classList.add('flipped');
+  });
+
+  flipBack.addEventListener('click', (e) => {
+    e.stopPropagation();
+    card.classList.remove('flipped');
+  });
+
+  /* ================= kopiowanie kodu ================= */
+  copyBtn.addEventListener('click', async (e) => {
+    e.stopPropagation();
+    const text = codeEl.textContent.trim();
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch (_) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+    }
+    copyBtn.textContent = 'Skopiowano ✓';
+    setTimeout(() => {
+      if (revealed) copyBtn.textContent = 'Kopiuj kod';
+    }, 1500);
+  });
+
+  /* ================= resize ================= */
+  let rt;
+  window.addEventListener('resize', () => {
+    clearTimeout(rt);
+    rt = setTimeout(() => {
+      if (!cardScreen.hidden && !revealed) buildScratchLayer();
+    }, 200);
+  });
+
+  input.focus();
+})();
+</script>
+</body>
+</html>
